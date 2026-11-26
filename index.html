@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17432D">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NYC 2026">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+</style>
+<title>NYC Winter Fairytale 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: tannengrüner Kopf mit Gold, drei klare Ansichten (Übersicht · Tag für Tag · Tipps), Inhalt einspaltig und gut scanbar */
+:root {
+  --bg: #F6F3EE;
+  --surface: #FFFFFF;
+  --ink: #1A2620;
+  --muted: #5E6B63;
+  --line: #E3DDD2;
+  --green: #17432D;
+  --green-2: #235E40;
+  --green-soft: #E4EFE7;
+  --red: #B01530;
+  --red-soft: #F8E3E6;
+  --gold: #C99A2E;
+  --gold-soft: #F7EDD3;
+  --on-dark: #F7F3EA;
+  --on-dark-muted: #BFD2C4;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D1611; --surface: #15211A; --ink: #EDF0EA; --muted: #9DAEA3; --line: #24362B;
+    --green: #0A1E14; --green-2: #4CB37A; --green-soft: #173324;
+    --red: #FF5D72; --red-soft: #3A1720; --gold: #E8C25E; --gold-soft: #33290F;
+    --on-dark: #F7F3EA; --on-dark-muted: #A9C2B1;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0D1611; --surface: #15211A; --ink: #EDF0EA; --muted: #9DAEA3; --line: #24362B;
+  --green: #0A1E14; --green-2: #4CB37A; --green-soft: #173324;
+  --red: #FF5D72; --red-soft: #3A1720; --gold: #E8C25E; --gold-soft: #33290F;
+  --on-dark: #F7F3EA; --on-dark-muted: #A9C2B1;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* Kopf */
+.hero { background: var(--green); color: var(--on-dark); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 1.75rem); padding-bottom: 1.5rem; position: relative; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .35;
+  background-image: radial-gradient(2px 2px at 8% 25%, var(--on-dark) 50%, transparent 51%), radial-gradient(1.5px 1.5px at 22% 70%, var(--on-dark) 50%, transparent 51%), radial-gradient(2px 2px at 41% 15%, var(--on-dark) 50%, transparent 51%), radial-gradient(1.5px 1.5px at 58% 60%, var(--on-dark) 50%, transparent 51%), radial-gradient(2px 2px at 77% 20%, var(--on-dark) 50%, transparent 51%), radial-gradient(1.5px 1.5px at 90% 65%, var(--on-dark) 50%, transparent 51%), radial-gradient(2px 2px at 68% 90%, var(--on-dark) 50%, transparent 51%), radial-gradient(1.5px 1.5px at 33% 92%, var(--on-dark) 50%, transparent 51%); }
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: repeating-linear-gradient(90deg, var(--red) 0 18px, var(--on-dark) 18px 36px); }
+.hero .wrap { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem 2rem; }
+.eyebrow { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+.hero h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1; margin: .35rem 0 .5rem; text-wrap: balance; }
+.hero h1 span { color: var(--gold); }
+.hero .stay { color: var(--on-dark-muted); font-size: .9rem; }
+.hero .stay a { color: var(--on-dark); text-underline-offset: 3px; text-decoration-color: var(--gold); font-weight: 600; }
+.hero-side { display: grid; gap: .6rem; justify-items: start; }
+.countdown { background: var(--red); color: #FFFFFF; border-radius: 999px; padding: .4rem 1rem; font-weight: 600; font-size: .95rem; }
+.countdown b { font-family: var(--font-mono); }
+.overall { display: flex; align-items: center; gap: .6rem; font-size: .8rem; color: var(--on-dark-muted); }
+.overall .bar { width: 140px; background: color-mix(in srgb, var(--on-dark) 20%, transparent); }
+
+.bar { height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; flex: 0 0 auto; }
+.bar > span { display: block; height: 100%; background: var(--gold); width: 0; transition: width .3s; }
+
+/* Hauptnavigation */
+.nav-band { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.views { display: flex; gap: .25rem; padding-block: .55rem; overflow-x: auto; }
+.views button { border: 0; background: transparent; padding: .5rem 1rem; border-radius: 999px; font-weight: 600; cursor: pointer; white-space: nowrap; color: var(--muted); }
+.views button:hover { color: var(--ink); background: var(--surface); }
+.views button[aria-selected="true"] { background: var(--green-2); color: #FFFFFF; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .views button[aria-selected="true"] { color: #08140D; } }
+:root[data-theme="dark"] .views button[aria-selected="true"] { color: #08140D; }
+
+main { padding-block: 1.5rem 3rem; }
+.view-title { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; margin: 0 0 .25rem; }
+.view-sub { color: var(--muted); margin: 0 0 1.25rem; font-size: .9rem; }
+
+/* Übersicht */
+.ov { display: grid; gap: .6rem; }
+.ov-head, .ov-row { display: grid; grid-template-columns: 7.5rem repeat(4, minmax(0, 1fr)) 3.5rem; gap: .75rem; align-items: start; }
+.ov-head { font-family: var(--font-mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding: 0 1rem; }
+.ov-row { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: .85rem 1rem; cursor: pointer; text-align: left; width: 100%; transition: border-color .15s, transform .15s; }
+.ov-row:hover { border-color: var(--green-2); }
+.ov-row.today { border: 2px solid var(--red); }
+.ov-date { display: flex; gap: .6rem; align-items: center; }
+.num { width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; background: var(--green-2); color: #FFFFFF; font-family: var(--font-display); font-weight: 800; font-size: 1rem; flex: 0 0 auto; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .num { color: #08140D; } }
+:root[data-theme="dark"] .num { color: #08140D; }
+.ov-date b { display: block; font-size: .95rem; line-height: 1.1; }
+.ov-date small { color: var(--muted); font-size: .75rem; }
+.ov-cell { min-width: 0; display: grid; gap: .3rem; font-size: .86rem; line-height: 1.3; }
+.ov-cell .lbl { display: none; }
+.ov-it { display: flex; gap: .35rem; align-items: baseline; }
+.ov-it.done { color: var(--muted); text-decoration: line-through; }
+.ov-it.opt { color: var(--muted); }
+.t { font-family: var(--font-mono); font-size: .72rem; font-weight: 700; color: var(--red); white-space: nowrap; }
+.ov-prog { font-family: var(--font-mono); font-size: .75rem; color: var(--muted); text-align: right; padding-top: .3rem; }
+.ov-prog.full { color: var(--green-2); font-weight: 700; }
+@media (max-width: 820px) {
+  .ov-head { display: none; }
+  .ov-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .ov-date { grid-column: 1; }
+  .ov-prog { grid-column: 2; grid-row: 1; }
+  .ov-cell { grid-column: 1 / -1; grid-template-columns: 6.5rem minmax(0, 1fr); column-gap: .5rem; }
+  .ov-cell .lbl { display: block; font-family: var(--font-mono); font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-top: .1rem; grid-column: 1; grid-row: 1; }
+  .ov-cell .ov-it { grid-column: 2; }
+}
+
+/* Tag für Tag */
+.daypick { display: flex; gap: .4rem; overflow-x: auto; padding-bottom: .25rem; margin-bottom: 1.25rem; }
+.daypick button { flex: 0 0 auto; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: .45rem .7rem; cursor: pointer; text-align: center; line-height: 1.15; min-width: 4.2rem; }
+.daypick button b { display: block; font-size: .95rem; }
+.daypick button small { font-size: .7rem; color: var(--muted); }
+.daypick button[aria-selected="true"] { background: var(--red); border-color: var(--red); color: #FFFFFF; }
+.daypick button[aria-selected="true"] small { color: #FFFFFF; opacity: .85; }
+.daypick button.today:not([aria-selected="true"]) { border: 2px solid var(--red); }
+.daypick button.full:not([aria-selected="true"]) small { color: var(--green-2); font-weight: 700; }
+
+.dayhead { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin-bottom: 1rem; }
+.dayhead .num { width: 3rem; height: 3rem; font-size: 1.4rem; background: var(--red); color: #FFFFFF; }
+.dayhead .titles { flex: 1 1 240px; min-width: 0; }
+.dayhead h2 { font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; line-height: 1.1; margin: 0; text-wrap: balance; }
+.dayhead .sub { color: var(--muted); font-size: .88rem; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.dayhead .sub .bar { width: 90px; }
+.pill-today { font-family: var(--font-mono); font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; background: var(--red-soft); color: var(--red); padding: .1rem .5rem; border-radius: 999px; }
+
+.btn { display: inline-flex; align-items: center; gap: .4rem; font-size: .85rem; font-weight: 600; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: .45rem .8rem; border-radius: 8px; cursor: pointer; text-decoration: none; white-space: nowrap; }
+.btn:hover { border-color: var(--green-2); }
+.btn.go { background: var(--green-2); border-color: var(--green-2); color: #FFFFFF; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.go { color: #08140D; } }
+:root[data-theme="dark"] .btn.go { color: #08140D; }
+.btn svg { width: 1.05em; height: 1.05em; flex: 0 0 auto; }
+
+.plan { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.slot { display: grid; grid-template-columns: 7rem minmax(0, 1fr); border-top: 1px solid var(--line); }
+.slot:first-child { border-top: 0; }
+.slot-lbl { padding: 1rem .9rem; background: var(--gold-soft); font-family: var(--font-mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--ink); font-weight: 700; }
+.slot-items { display: grid; min-width: 0; }
+.item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .75rem; padding: .9rem 1rem; align-items: start; }
+.item + .item { border-top: 1px dashed var(--line); }
+.item-main { min-width: 0; display: grid; gap: .35rem; }
+.item-top { display: flex; flex-wrap: wrap; gap: .5rem; align-items: baseline; }
+.item-time { font-family: var(--font-mono); font-weight: 700; font-size: .95rem; color: var(--red); }
+.item-title { font-weight: 700; font-size: 1.05rem; line-height: 1.3; }
+.item.checked .item-title { text-decoration: line-through; color: var(--muted); }
+.item-note { color: var(--muted); font-size: .88rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+.chip { font-size: .74rem; font-weight: 600; padding: .12rem .55rem; border-radius: 999px; }
+.chip.booked { background: var(--green-soft); color: var(--green-2); }
+.chip.todo { background: var(--red-soft); color: var(--red); }
+.chip.opt { border: 1px dashed var(--muted); color: var(--muted); font-weight: 500; }
+.acts { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .15rem; }
+.acts a { display: inline-flex; align-items: center; gap: .3rem; font-size: .8rem; font-weight: 600; text-decoration: none; padding: .3rem .6rem; border-radius: 7px; }
+.acts a.map { background: var(--green-soft); color: var(--green-2); }
+.acts a.web { border: 1px solid var(--line); color: var(--muted); }
+.acts a:hover { filter: brightness(.95); text-decoration: underline; }
+.acts svg { width: 1em; height: 1em; flex: 0 0 auto; }
+.check { appearance: none; width: 1.6rem; height: 1.6rem; margin: 0; border: 2px solid var(--muted); border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: var(--surface); }
+.check:checked { background: var(--green-2); border-color: var(--green-2); }
+.check:checked::after { content: ""; width: .38rem; height: .75rem; border: solid var(--surface); border-width: 0 2.5px 2.5px 0; transform: translateY(-1px) rotate(45deg); }
+@media (max-width: 560px) {
+  .slot { grid-template-columns: minmax(0, 1fr); }
+  .slot-lbl { padding: .45rem 1rem; }
+}
+.daynav { display: flex; justify-content: space-between; gap: .5rem; margin-top: 1rem; flex-wrap: wrap; }
+.notes { margin-top: 1.25rem; }
+.notes label { font-family: var(--font-mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); display: block; margin-bottom: .35rem; }
+.notes textarea { width: 100%; min-height: 4rem; resize: vertical; font: inherit; font-size: .9rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .6rem .75rem; }
+
+/* Tipps */
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+@media (max-width: 760px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.2rem; min-width: 0; }
+.panel h3 { font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; margin: 0 0 .8rem; }
+.panel .item { padding: .6rem 0; }
+.times { list-style: none; margin: 0; padding: 0; display: grid; }
+.times li + li { border-top: 1px solid var(--line); }
+.times button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 4.6rem 3.8rem minmax(0, 1fr); gap: .5rem; padding: .5rem .25rem; width: 100%; font-size: .88rem; align-items: baseline; border-radius: 6px; }
+.times button:hover { background: var(--bg); }
+.times button:focus-visible { outline: 2px solid var(--gold); }
+.times .d { color: var(--muted); font-size: .8rem; }
+.tips { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; font-size: .9rem; }
+.tips li { display: grid; gap: .35rem; padding-left: .9rem; border-left: 3px solid var(--gold); }
+.tips b { display: block; }
+.hint { font-size: .8rem; color: var(--muted); margin: 0 0 .75rem; }
+.confirm { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; font-size: .88rem; }
+.btn.danger { background: var(--red); border-color: var(--red); color: #FFFFFF; }
+.highlights { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; margin: 0; }
+.highlights li { background: var(--gold-soft); border-radius: 999px; padding: .2rem .7rem; font-size: .82rem; }
+footer { color: var(--muted); font-size: .78rem; padding-block: 0 2rem; }
+/* U-Bahn-Verbindungen */
+.leg { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: .6rem; padding: .7rem 1rem .7rem .85rem; background: color-mix(in srgb, var(--bg) 70%, var(--surface)); border-bottom: 1px dashed var(--line); font-size: .84rem; }
+.leg-ic { width: 1.6rem; height: 1.6rem; border-radius: 6px; background: var(--ink); color: var(--surface); display: grid; place-items: center; }
+.leg-ic svg { width: 1rem; height: 1rem; }
+.leg-body { min-width: 0; display: grid; gap: .35rem; }
+.leg-head { display: flex; flex-wrap: wrap; gap: .25rem .6rem; align-items: baseline; }
+.leg-head b { font-weight: 700; }
+.leg-head .lbl2 { color: var(--muted); }
+.leg-d { font-family: var(--font-mono); font-size: .75rem; font-weight: 700; color: var(--green-2); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; }
+.steps li { display: flex; gap: .45rem; align-items: center; }
+.steps li > span:last-child { min-width: 0; }
+.steps .walk { color: var(--muted); }
+.steps .walk::before { content: ""; width: .4rem; height: .4rem; border-radius: 50%; background: var(--muted); margin: 0 .45rem 0 .35rem; flex: 0 0 auto; }
+.lines { display: inline-flex; gap: .15rem; flex: 0 0 auto; }
+.ln { width: 1.35rem; height: 1.35rem; border-radius: 50%; display: inline-grid; place-items: center; color: #FFFFFF; font-weight: 700; font-size: .75rem; font-family: var(--font-body); flex: 0 0 auto; }
+.ln.dark { color: #111111; }
+.leg a.live { justify-self: start; display: inline-flex; gap: .3rem; align-items: center; font-weight: 600; font-size: .8rem; color: var(--green-2); text-decoration: none; }
+.leg a.live:hover { text-decoration: underline; }
+.leg a.live svg { width: 1em; height: 1em; }
+.leg-note { color: var(--muted); }
+.home { margin-top: 1rem; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); }
+.home h3 { margin: 0; padding: .7rem 1rem; font-family: var(--font-mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; background: var(--gold-soft); }
+.home .leg:last-child { border-bottom: 0; }
+.subway-hint { font-size: .8rem; color: var(--muted); margin: .75rem 0 0; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">28. November – 05. Dezember 2026 · 8 Tage / 7 Nächte</div>
+      <h1>New York City <span>Winter Fairytale</span></h1>
+      <div class="stay">Unterkunft: <a id="hotel-link" target="_blank" rel="noopener">140 East 16th Street</a> · Gramercy, nahe Union Square</div>
+    </div>
+    <div class="hero-side">
+      <span class="countdown" id="countdown"></span>
+      <div class="overall"><span id="all-count"></span><span class="bar"><span id="all-bar"></span></span></div>
+    </div>
+  </div>
+</header>
+
+<div class="nav-band">
+  <div class="wrap"><nav class="views" role="tablist" aria-label="Ansicht">
+    <button type="button" role="tab" data-view="uebersicht">Übersicht</button>
+    <button type="button" role="tab" data-view="tag">Tag für Tag</button>
+    <button type="button" role="tab" data-view="tipps">Tipps &amp; To-dos</button>
+  </nav></div>
+</div>
+
+<main class="wrap" id="main"></main>
+<footer class="wrap">Häkchen und Notizen werden nur in diesem Browser gespeichert. Kartenlinks öffnen Google Maps.</footer>
+
+<script>
+(function () {
+  var MAPS = function (q) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); };
+  var HOTEL = "140 East 16th Street, New York, NY 10003";
+  var PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+  var EXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+  var ROUTE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg>';
+
+  // m: [Label, Google-Maps-Suchbegriff], w: [Label, URL]
+  var SLOTS = [["vm", "Vormittag"], ["nm", "Nachmittag"], ["ab", "Abend"], ["ku", "Kulinarisch"]];
+  var DAYS = [
+    { date: "2026-11-28", wd: "Sa", label: "28.11.", title: "Ankunft & Summit bei Dämmerung",
+      vm: [{ t: "Ankunft & Check-in", n: "140 E 16th St.", m: [["Unterkunft", HOTEL]] }],
+      nm: [{ t: "Union Square Holiday Market", m: [["Union Square Holiday Market", "Union Square Holiday Market, New York"]] }],
+      ab: [{ t: "Summit One Vanderbilt", n: "Dämmerung ab ~15:30 Uhr", time: "~15:30", booked: "Für Samstagabend zur Dämmerung gebucht", m: [["Summit One Vanderbilt", "SUMMIT One Vanderbilt, 45 E 42nd St, New York"]], w: [["Website", "https://summitov.com/"]] }],
+      ku: [{ t: "Loreley Beer Garden", n: "Winter Wonderland", m: [["Loreley Beer Garden", "Loreley Beer Garden, 7 Rivington St, New York"]] }] },
+    { date: "2026-11-29", wd: "So", label: "29.11.", title: "High Line, Brooklyn & NBA",
+      vm: [{ t: "High Line", n: "Entspannter Spaziergang", m: [["High Line", "The High Line, New York"]], w: [["Website", "https://www.thehighline.org/"]] }],
+      nm: [{ t: "DUMBO & Brooklyn Flea Market", n: "Mittags", m: [["DUMBO", "DUMBO, Brooklyn, NY"], ["Brooklyn Flea", "Brooklyn Flea, DUMBO, Brooklyn"]], w: [["Brooklyn Flea", "https://www.brooklynflea.com/"]] }],
+      ab: [{ t: "NBA Basketball-Spiel", n: "Start 18:00 Uhr", time: "18:00" }],
+      ku: [{ t: "Junior's Cheesecake", n: "Downtown Brooklyn", m: [["Junior's Downtown Brooklyn", "Junior's Restaurant, 386 Flatbush Ave Ext, Brooklyn"]], w: [["Website", "https://www.juniorscheesecake.com/"]] }] },
+    { date: "2026-11-30", wd: "Mo", label: "30.11.", title: "Manhattanhenge & Dyker Heights",
+      vm: [{ t: "Reverse Manhattanhenge & Brooklyn Bridge", n: "Um 6:59 Uhr", time: "6:59", m: [["Brooklyn Bridge", "Brooklyn Bridge, New York"]] }],
+      nm: [{ t: "Entspannte Rückkehr nach Midtown & Vorbereitung", m: [["Midtown", "Midtown Manhattan, New York"]] }],
+      ab: [{ t: "Dyker Heights Tour", n: "Start 16:30 Uhr am Times Square", time: "16:30", m: [["Treffpunkt Times Square", "Times Square, New York"], ["Dyker Heights", "Dyker Heights Christmas Lights, Brooklyn"]] }],
+      ku: [{ t: "Lunch: The Halal Guys", m: [["The Halal Guys", "The Halal Guys, 53rd St & 6th Ave, New York"]], w: [["Website", "https://thehalalguys.com/"]] },
+           { t: "Dinner: Philippe Chow", m: [["Philippe Chow", "Philippe Chow, 33 E 60th St, New York"]] },
+           { t: "Boqueria Midtown", opt: true, n: "Optionale Alternative zum Dinner", m: [["Boqueria Midtown", "Boqueria Midtown, New York"]], w: [["Website", "https://www.boqueriarestaurant.com/"]] }] },
+    { date: "2026-12-01", wd: "Di", label: "01.12.", title: "MoMA, 5th Avenue & Rockefeller Tree",
+      vm: [{ t: "MoMA", n: "Museum of Modern Art", m: [["MoMA", "Museum of Modern Art, 11 W 53rd St, New York"]], w: [["Website", "https://www.moma.org/"]] }],
+      nm: [{ t: "Shopping 5th Avenue", n: "Saks Lightshow", m: [["Saks Fifth Avenue", "Saks Fifth Avenue, 611 5th Ave, New York"]] }],
+      ab: [{ t: "Zeit zum Schlendern & Rockefeller Tree", m: [["Rockefeller Center", "Rockefeller Center Christmas Tree, New York"]], w: [["Website", "https://www.rockefellercenter.com/"]] }],
+      ku: [{ t: "John's of 12th Street", n: "Reservierung 20:00 Uhr", time: "20:00", booked: "Fest gebucht", m: [["John's of 12th Street", "John's of 12th Street, 302 E 12th St, New York"]] }] },
+    { date: "2026-12-02", wd: "Mi", label: "02.12.", title: "Central Park & Harry Potter",
+      vm: [{ t: "Central Park (Wollman Rink)", m: [["Wollman Rink", "Wollman Rink, Central Park, New York"]] },
+           { t: "Guggenheim", opt: true, m: [["Guggenheim", "Solomon R. Guggenheim Museum, 1071 5th Ave, New York"]], w: [["Website", "https://www.guggenheim.org/"]] }],
+      nm: [{ t: "Grand Central Terminal & Bryant Park Winter Village", m: [["Grand Central", "Grand Central Terminal, New York"], ["Bryant Park Winter Village", "Bryant Park Winter Village, New York"]], w: [["Bryant Park", "https://bryantpark.org/"]] }],
+      ab: [{ t: "Harry Potter am Broadway", n: "Start 19:00 Uhr", time: "19:00", m: [["Theater", "Harry Potter and the Cursed Child, Lyric Theatre, 214 W 43rd St, New York"]] }],
+      ku: [{ t: "Tavern on the Green", n: "Lunch im Park", m: [["Tavern on the Green", "Tavern on the Green, Central Park West & 67th St, New York"]], w: [["Website", "https://www.tavernonthegreen.com/"]] }] },
+    { date: "2026-12-03", wd: "Do", label: "03.12.", title: "9/11 Memorial, AMNH & Downtown",
+      vm: [{ t: "9/11 Memorial & Museum", todo: "Online-Zeitfenster vorab buchen", m: [["9/11 Memorial & Museum", "9/11 Memorial & Museum, 180 Greenwich St, New York"]], w: [["Tickets & Infos", "https://www.911memorial.org/"]] }],
+      nm: [{ t: "AMNH", n: "Museum of Natural History & Origami Tree", m: [["AMNH", "American Museum of Natural History, New York"]], w: [["Website", "https://www.amnh.org/"]] }],
+      ab: [{ t: "Chinatown & Little Italy + Wall St. Tree", m: [["Chinatown", "Chinatown, Manhattan, New York"], ["Little Italy", "Little Italy, Manhattan, New York"], ["Wall St. Tree", "New York Stock Exchange, 11 Wall St, New York"]] }],
+      ku: [{ t: "Lunch: Flexibel", n: "Oculus oder Upper West Side", m: [["Oculus", "Westfield World Trade Center Oculus, New York"], ["Upper West Side", "Upper West Side, New York"]] },
+           { t: "Dinner: Boqueria SoHo", n: "Reservierung 20:00 Uhr", time: "20:00", booked: "Fest gebucht", m: [["Boqueria SoHo", "Boqueria SoHo, 171 Spring St, New York"]], w: [["Website", "https://www.boqueriarestaurant.com/"]] }] },
+    { date: "2026-12-04", wd: "Fr", label: "04.12.", title: "Santaland & Holiday Jazz Cruise",
+      vm: [{ t: "Zeit zum Schlendern & Souvenirs" }],
+      nm: [{ t: "Macy's Santaland", n: "Mit Reservierung", todo: "Kostenlose Online-Reservierung wenige Tage vorher", m: [["Macy's Herald Square", "Macy's Herald Square, 151 W 34th St, New York"]], w: [["Macy's", "https://www.macys.com/"]] }],
+      ab: [{ t: "Holiday Jazz Cruise", n: "Mit Blick auf die Freiheitsstatue" }],
+      ku: [{ t: "Sarabeth's", n: "Legendärer Brunch", m: [["Sarabeth's", "Sarabeth's, New York"]], w: [["Website", "https://sarabeths.com/"]] }] },
+    { date: "2026-12-05", wd: "Sa", label: "05.12.", title: "FAO Schwarz & Abreise",
+      vm: [{ t: "FAO Schwarz & Souvenirs", m: [["FAO Schwarz", "FAO Schwarz, 30 Rockefeller Plaza, New York"]], w: [["Website", "https://faoschwarz.com/"]] }],
+      nm: [{ t: "Letzte Besorgungen & Koffer packen", m: [["Unterkunft", HOTEL]] }],
+      ab: [{ t: "Abreise", n: "Transfer ab ~16:30 Uhr, Flug 20:00 Uhr", time: "~16:30" }],
+      ku: [{ t: "Veselka", n: "Ukrainische Pierogi", m: [["Veselka", "Veselka, 144 2nd Ave, New York"]], w: [["Website", "https://www.veselka.com/"]] }] }
+  ];
+
+  var TIMES = [
+    [0, "~15:30", "Summit One Vanderbilt (Dämmerung)"],
+    [1, "18:00", "NBA Basketball-Spiel"],
+    [2, "6:59", "Reverse Manhattanhenge"],
+    [2, "16:30", "Dyker Heights Tour ab Times Square"],
+    [3, "20:00", "John's of 12th Street"],
+    [4, "19:00", "Harry Potter am Broadway"],
+    [5, "20:00", "Boqueria SoHo"],
+    [7, "~16:30", "Transfer zum Flughafen"],
+    [7, "20:00", "Flug"]
+  ];
+
+  var PRETRIP = [
+    { id: "pre-911", t: "9/11 Museum: Online-Zeitfenster buchen", n: "Ca. 2–3 Monate vorher, für Donnerstag", w: [["911memorial.org", "https://www.911memorial.org/"]] },
+    { id: "pre-macys", t: "Macy's Santaland: kostenlos online reservieren", n: "Wenige Tage vorher, für Freitag", w: [["macys.com", "https://www.macys.com/"]] }
+  ];
+
+  var TIPS = [
+    { b: "Feste Reservierungen:", t: "John's of 12th Street (Di, 20:00 Uhr) und Boqueria SoHo (Do, 20:00 Uhr) sind fest gebucht. Summit One Vanderbilt ist für Samstagabend zur Dämmerung gebucht." },
+    { b: "Museums- & Event-Tickets:", t: "Für das 9/11 Museum (Do) bitte ca. 2–3 Monate vorher das Online-Zeitfenster buchen. Macy's Santaland (Fr) erfordert eine kostenlose Online-Reservierung wenige Tage vorher." },
+    { b: "Subway & Transport:", t: "Nutzung von OMNY (kontaktloses Bezahlen per Smartphone/Kreditkarte) direkt am Drehkreuz. Nach 12 Fahrten pro Woche fahrt ihr automatisch für den Rest der Woche kostenlos!", w: [["OMNY", "https://omny.info/"], ["Subway-Karte", "https://www.mta.info/maps"]] },
+    { b: "Kleidung im Dezember:", t: "Unbedingt Zwiebelprinzip anwenden (Thermo-Unterwäsche wie Uniqlo Heattech, warme Mütze, Schal, Handschuhe und bequemes, wasserfestes Schuhwerk für lange Fußmärsche)." },
+    { b: "Shopping-Tipp:", t: "Auf Kleidungsstücke und Schuhe unter 110 $ pro Einzelteil fällt in NYC 0 % Verkaufssteuer (Sales Tax) an!" }
+  ];
+
+
+  // ---- U-Bahn-Verbindungen (Vorschläge) ----
+  // Schritt: ["w", text] = zu Fuß, ["s", [Linien], text] = Subway
+  var Q = {
+    hotel: ["Unterkunft", HOTEL],
+    usq: ["Union Square Holiday Market", "Union Square Holiday Market, New York"],
+    summit: ["Summit One Vanderbilt", "SUMMIT One Vanderbilt, 45 E 42nd St, New York"],
+    loreley: ["Loreley Beer Garden", "Loreley Beer Garden, 7 Rivington St, New York"],
+    hlStart: ["High Line (Eingang Gansevoort St)", "High Line Gansevoort Street entrance, New York"],
+    hlEnd: ["High-Line-Ende (Hudson Yards, 34th St)", "High Line, W 34th St & 12th Ave, New York"],
+    dumbo: ["DUMBO", "DUMBO, Brooklyn, NY"],
+    juniors: ["Junior's", "Junior's Restaurant, 386 Flatbush Ave Ext, Brooklyn"],
+    barclays: ["Barclays Center", "Barclays Center, Brooklyn"],
+    msg: ["Madison Square Garden", "Madison Square Garden, New York"],
+    bbridge: ["Brooklyn Bridge", "Brooklyn Bridge Manhattan entrance, Centre St, New York"],
+    halal: ["The Halal Guys", "The Halal Guys, 53rd St & 6th Ave, New York"],
+    tsq: ["Times Square", "Times Square, New York"],
+    chow: ["Philippe Chow", "Philippe Chow, 33 E 60th St, New York"],
+    moma: ["MoMA", "Museum of Modern Art, 11 W 53rd St, New York"],
+    saks: ["Saks Fifth Avenue", "Saks Fifth Avenue, 611 5th Ave, New York"],
+    rock: ["Rockefeller Center", "Rockefeller Center Christmas Tree, New York"],
+    johns: ["John's of 12th Street", "John's of 12th Street, 302 E 12th St, New York"],
+    wollman: ["Wollman Rink", "Wollman Rink, Central Park, New York"],
+    gugg: ["Guggenheim", "Solomon R. Guggenheim Museum, 1071 5th Ave, New York"],
+    tavern: ["Tavern on the Green", "Tavern on the Green, Central Park West & 67th St, New York"],
+    gct: ["Grand Central Terminal", "Grand Central Terminal, New York"],
+    bryant: ["Bryant Park", "Bryant Park Winter Village, New York"],
+    hp: ["Lyric Theatre (Harry Potter)", "Harry Potter and the Cursed Child, Lyric Theatre, 214 W 43rd St, New York"],
+    memorial: ["9/11 Memorial", "9/11 Memorial & Museum, 180 Greenwich St, New York"],
+    oculus: ["Oculus", "Westfield World Trade Center Oculus, New York"],
+    amnh: ["AMNH", "American Museum of Natural History, New York"],
+    china: ["Chinatown", "Mott St & Canal St, New York"],
+    wall: ["Wall St. Tree", "New York Stock Exchange, 11 Wall St, New York"],
+    boqSoho: ["Boqueria SoHo", "Boqueria SoHo, 171 Spring St, New York"],
+    macys: ["Macy's Herald Square", "Macy's Herald Square, 151 W 34th St, New York"],
+    fao: ["FAO Schwarz", "FAO Schwarz, 30 Rockefeller Plaza, New York"],
+    veselka: ["Veselka", "Veselka, 144 2nd Ave, New York"]
+  };
+  function L(from, to, steps, d, lbl) { return { from: from, to: to, s: steps, d: d, lbl: lbl }; }
+  var LEGS = {
+    // Tag 1
+    "d0-nm0": [L(Q.hotel, Q.usq, [["w", "Zu Fuß über Irving Pl zum Union Square"]], "~5 Min")],
+    "d0-ab0": [L(Q.usq, Q.summit, [["s", ["4", "5"], "14 St–Union Sq → Grand Central–42 St"], ["w", "Summit liegt direkt neben Grand Central"]], "~15 Min")],
+    "d0-ku0": [L(Q.summit, Q.loreley, [["s", ["6"], "Grand Central–42 St → Bleecker St"], ["w", "~10 Min zu Fuß zur Rivington St"]], "~25 Min")],
+    // Tag 2
+    "d1-vm0": [L(Q.hotel, Q.hlStart, [["w", "~5 Min zur Station 3 Av"], ["s", ["L"], "3 Av → 8 Av"], ["w", "~5 Min zum Eingang Gansevoort St"]], "~20 Min")],
+    "d1-nm0": [L(Q.hlEnd, Q.dumbo, [["w", "~10 Min zur 34 St–Penn Station (8 Av)"], ["s", ["A", "C"], "34 St–Penn Station → High St"], ["w", "~5 Min nach DUMBO"]], "~35 Min")],
+    "d1-ku0": [L(Q.dumbo, Q.juniors, [["s", ["A", "C"], "High St → Jay St–MetroTech"], ["w", "~8 Min zu Fuß (oder ganz zu Fuß ~20 Min)"]], "~15 Min")],
+    "d1-ab0": [L(Q.juniors, Q.barclays, [["w", "~10 Min zu Fuß über die Flatbush Ave"]], "~10 Min", "Falls das Spiel im Barclays Center ist (Nets)"),
+               L(Q.juniors, Q.msg, [["w", "~3 Min zur DeKalb Av"], ["s", ["Q"], "DeKalb Av → 34 St–Herald Sq"], ["w", "~5 Min zum Madison Square Garden"]], "~30 Min", "Falls das Spiel im Madison Square Garden ist (Knicks)")],
+    // Tag 3
+    "d2-vm0": [L(Q.hotel, Q.bbridge, [["s", ["4", "5"], "14 St–Union Sq → Brooklyn Bridge–City Hall"], ["w", "~3 Min zum Brückenaufgang"]], "~20 Min")],
+    "d2-nm0": [L(Q.bbridge, Q.hotel, [["s", ["4", "5", "6"], "Brooklyn Bridge–City Hall → 14 St–Union Sq"], ["w", "~5 Min zur Unterkunft"]], "~20 Min", "Zurück zur Unterkunft")],
+    "d2-ku0": [L(Q.hotel, Q.halal, [["s", ["N", "R", "W"], "14 St–Union Sq → 49 St"], ["w", "~7 Min zur 53rd St & 6th Ave"]], "~25 Min")],
+    "d2-ab0": [L(Q.halal, Q.tsq, [["w", "~10 Min zu Fuß die 6th Ave runter zum Times Square"]], "~10 Min")],
+    "d2-ku1": [L(Q.tsq, Q.chow, [["s", ["N", "R", "W"], "Times Sq–42 St → 5 Av/59 St"], ["w", "~5 Min zur E 60th St"]], "~15 Min", "Nach der Tour, ab Times Square")],
+    // Tag 4
+    "d3-vm0": [L(Q.hotel, Q.moma, [["s", ["N", "R", "W"], "14 St–Union Sq → 49 St"], ["w", "~8 Min zur W 53rd St"]], "~25 Min")],
+    "d3-nm0": [L(Q.moma, Q.saks, [["w", "~5 Min zu Fuß zur 5th Ave & 50th St"]], "~5 Min")],
+    "d3-ab0": [L(Q.saks, Q.rock, [["w", "Direkt gegenüber von Saks"]], "~2 Min")],
+    "d3-ku0": [L(Q.rock, Q.johns, [["s", ["F", "M"], "47–50 Sts–Rockefeller Ctr → 14 St"], ["s", ["L"], "6 Av → 1 Av"], ["w", "~5 Min zur E 12th St"]], "~30 Min")],
+    // Tag 5
+    "d4-vm0": [L(Q.hotel, Q.wollman, [["s", ["N", "R", "W"], "14 St–Union Sq → 5 Av/59 St"], ["w", "~10 Min in den Park zum Wollman Rink"]], "~25 Min")],
+    "d4-vm1": [L(Q.wollman, Q.gugg, [["w", "~10 Min zur Lexington Av/59 St"], ["s", ["4", "5", "6"], "59 St → 86 St"], ["w", "~10 Min zur 5th Ave & 89th St"]], "~30 Min")],
+    "d4-ku0": [L(Q.wollman, Q.tavern, [["w", "~15 Min zu Fuß quer durch den Park"]], "~15 Min")],
+    "d4-nm0": [L(Q.tavern, Q.gct, [["w", "~7 Min zur 66 St–Lincoln Center"], ["s", ["1"], "66 St–Lincoln Center → Times Sq–42 St"], ["s", ["S"], "Shuttle Times Sq → Grand Central"]], "~25 Min"),
+               L(Q.gct, Q.bryant, [["w", "~7 Min zu Fuß die 42nd St entlang"]], "~7 Min")],
+    "d4-ab0": [L(Q.bryant, Q.hp, [["w", "~7 Min zu Fuß zur W 43rd St"]], "~7 Min")],
+    // Tag 6
+    "d5-vm0": [L(Q.hotel, Q.memorial, [["s", ["4", "5"], "14 St–Union Sq → Fulton St"], ["w", "~5 Min zum Memorial"]], "~20 Min")],
+    "d5-ku0": [L(Q.memorial, Q.oculus, [["w", "Das Oculus liegt direkt am Memorial"]], "~3 Min")],
+    "d5-nm0": [L(Q.oculus, Q.amnh, [["w", "Unterirdisch zur Fulton St"], ["s", ["C"], "Fulton St → 81 St–Museum of Natural History (nicht die A, die hält dort nicht)"], ["w", "Ausgang direkt ins Museum"]], "~30 Min")],
+    "d5-ab0": [L(Q.amnh, Q.china, [["s", ["B"], "81 St → Grand St (B fährt nur werktags, Do passt)"], ["w", "~5 Min nach Chinatown, Little Italy (Mulberry St) liegt direkt daneben"]], "~30 Min"),
+               L(Q.china, Q.wall, [["w", "~5 Min zur Canal St (Centre St)"], ["s", ["J", "Z"], "Canal St → Broad St"], ["w", "Börse und Baum direkt am Ausgang"]], "~15 Min", "Weiter zum Wall St. Tree")],
+    "d5-ku1": [L(Q.wall, Q.boqSoho, [["w", "~8 Min zur Fulton St"], ["s", ["C"], "Fulton St → Spring St"], ["w", "~3 Min zur Spring St & Thompson St"]], "~25 Min")],
+    // Tag 7
+    "d6-nm0": [L(Q.hotel, Q.macys, [["s", ["N", "Q", "R", "W"], "14 St–Union Sq → 34 St–Herald Sq"], ["w", "Macy's direkt am Ausgang"]], "~15 Min")],
+    "d6-ab0": [{ note: "Die Anlegestelle steht nicht im Plan. Tragt sie in die Notizen ein, dann findet Google Maps die Verbindung." }],
+    // Tag 8
+    "d7-vm0": [L(Q.hotel, Q.fao, [["s", ["N", "R", "W"], "14 St–Union Sq → 49 St"], ["w", "~5 Min zum Rockefeller Plaza"]], "~20 Min")],
+    "d7-ku0": [L(Q.fao, Q.veselka, [["w", "~5 Min zur 49 St"], ["s", ["N", "R", "W"], "49 St → 8 St–NYU"], ["w", "~10 Min zur 2nd Ave & 9th St"]], "~25 Min")],
+    "d7-nm0": [L(Q.veselka, Q.hotel, [["w", "~12 Min zu Fuß zur Unterkunft"]], "~12 Min", "Zurück zur Unterkunft")]
+  };
+  var HOME = {
+    0: [L(Q.loreley, Q.hotel, [["w", "~10 Min zur Bleecker St"], ["s", ["6"], "Bleecker St → 14 St–Union Sq"], ["w", "~5 Min zur Unterkunft"]], "~25 Min")],
+    1: [L(Q.barclays, Q.hotel, [["s", ["4", "5"], "Atlantic Av–Barclays Ctr → 14 St–Union Sq"]], "~25 Min"),
+        L(Q.msg, Q.hotel, [["w", "~5 Min zur 34 St–Herald Sq"], ["s", ["N", "Q", "R", "W"], "34 St–Herald Sq → 14 St–Union Sq"]], "~20 Min")],
+    2: [L(Q.chow, Q.hotel, [["w", "~3 Min zur Lexington Av/59 St"], ["s", ["4", "5", "6"], "59 St → 14 St–Union Sq"]], "~20 Min")],
+    3: [L(Q.johns, Q.hotel, [["w", "~12 Min zu Fuß zur Unterkunft"]], "~12 Min")],
+    4: [L(Q.hp, Q.hotel, [["w", "~5 Min zur Times Sq–42 St"], ["s", ["N", "Q", "R", "W"], "Times Sq–42 St → 14 St–Union Sq"]], "~20 Min")],
+    5: [L(Q.boqSoho, Q.hotel, [["w", "~3 Min zur Spring St"], ["s", ["C", "E"], "Spring St → 14 St"], ["s", ["L"], "8 Av → 3 Av"]], "~25 Min")]
+  };
+  var LINECOL = { "1": "#EE352E", "2": "#EE352E", "3": "#EE352E", "4": "#00933C", "5": "#00933C", "6": "#00933C", "7": "#B933AD", A: "#0039A6", C: "#0039A6", E: "#0039A6", B: "#FF6319", D: "#FF6319", F: "#FF6319", M: "#FF6319", G: "#6CBE45", J: "#996633", Z: "#996633", L: "#A7A9AC", N: "#FCCC0A", Q: "#FCCC0A", R: "#FCCC0A", W: "#FCCC0A", S: "#808183" };
+
+  var HIGHLIGHTS = ["Summit One Vanderbilt", "Dyker Heights Christmas Lights", "Wollman Rink Central Park", "Harry Potter am Broadway", "NBA Basketball", "Brooklyn Flea & DUMBO", "Macy's Santaland & Saks Lightshow"];
+
+  var KEY = "nyc-winter-2026-v1";
+  var state = { checks: {}, notes: {} };
+  try { var raw = localStorage.getItem(KEY); if (raw) { var p = JSON.parse(raw); state.checks = p.checks || {}; state.notes = p.notes || {}; } } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+  DAYS.forEach(function (d, di) { SLOTS.forEach(function (s) { (d[s[0]] || []).forEach(function (it, ii) { it.id = "d" + di + "-" + s[0] + ii; }); }); });
+  function dayItems(d) { var a = []; SLOTS.forEach(function (s) { a = a.concat(d[s[0]] || []); }); return a; }
+  function allIds() { var a = []; DAYS.forEach(function (d) { dayItems(d).forEach(function (it) { a.push(it.id); }); }); PRETRIP.forEach(function (p) { a.push(p.id); }); return a; }
+  function prog(d) { var it = dayItems(d); return [it.filter(function (x) { return state.checks[x.id]; }).length, it.length]; }
+
+  var TODAY; try { TODAY = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); } catch (e) { TODAY = new Date().toISOString().slice(0, 10); }
+  var todayIdx = DAYS.findIndex(function (d) { return d.date === TODAY; });
+
+  var SLOTNAME = { vm: "Vormittag", nm: "Nachmittag", ab: "Abend", ku: "Essen" };
+
+  function acts(it) {
+    var h = "";
+    (it.m || []).forEach(function (m) { h += '<a class="map" href="' + esc(MAPS(m[1])) + '" target="_blank" rel="noopener">' + PIN + esc(m[0]) + "</a>"; });
+    (it.w || []).forEach(function (w) { h += '<a class="web" href="' + esc(w[1]) + '" target="_blank" rel="noopener">' + EXT + esc(w[0]) + "</a>"; });
+    return h ? '<div class="acts">' + h + "</div>" : "";
+  }
+  function itemHTML(it) {
+    var c = !!state.checks[it.id];
+    var chips = "";
+    if (it.booked) chips += '<span class="chip booked">✓ ' + esc(it.booked) + "</span>";
+    if (it.todo) chips += '<span class="chip todo">! ' + esc(it.todo) + "</span>";
+    if (it.opt) chips += '<span class="chip opt">optional</span>';
+    return '<div class="item' + (c ? " checked" : "") + '"><div class="item-main"><div class="item-top">' +
+      (it.time ? '<span class="item-time">' + esc(it.time) + "</span>" : "") +
+      '<label class="item-title" for="' + it.id + '">' + esc(it.t) + "</label></div>" +
+      (it.n ? '<div class="item-note">' + esc(it.n) + "</div>" : "") +
+      (chips ? '<div class="chips">' + chips + "</div>" : "") + acts(it) +
+      '</div><input class="check" type="checkbox" id="' + it.id + '" data-id="' + it.id + '" aria-label="' + esc(it.t) + ' erledigt"' + (c ? " checked" : "") + "></div>";
+  }
+  function routeURL(d) {
+    var stops = [];
+    SLOTS.forEach(function (s) { (d[s[0]] || []).forEach(function (it) { if (it.opt) return; (it.m || []).forEach(function (m) { if (stops.indexOf(m[1]) < 0 && m[1] !== HOTEL) stops.push(m[1]); }); }); });
+    if (!stops.length) return null;
+    var dest = stops.pop();
+    var u = "https://www.google.com/maps/dir/?api=1&travelmode=transit&origin=" + encodeURIComponent(HOTEL) + "&destination=" + encodeURIComponent(dest);
+    if (stops.length) u += "&waypoints=" + encodeURIComponent(stops.join("|"));
+    return u;
+  }
+
+  var TRAIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/><circle cx="9" cy="14" r=".8" fill="currentColor"/><circle cx="15" cy="14" r=".8" fill="currentColor"/></svg>';
+  function transit(a, b) { return "https://www.google.com/maps/dir/?api=1&travelmode=transit&origin=" + encodeURIComponent(a) + "&destination=" + encodeURIComponent(b); }
+  function legHTML(g) {
+    if (g.note) return '<div class="leg"><span class="leg-ic">' + TRAIN + '</span><div class="leg-body leg-note">' + esc(g.note) + "</div></div>";
+    var st = g.s.map(function (s) {
+      if (s[0] === "w") return '<li class="walk">' + esc(s[1]) + "</li>";
+      return '<li><span class="lines">' + s[1].map(function (l) { return '<span class="ln' + ("NQRW".indexOf(l) >= 0 ? " dark" : "") + '" style="background:' + LINECOL[l] + '">' + esc(l) + "</span>"; }).join("") + "</span><span>" + esc(s[2]) + "</span></li>";
+    }).join("");
+    return '<div class="leg"><span class="leg-ic">' + TRAIN + '</span><div class="leg-body"><div class="leg-head">' +
+      (g.lbl ? "<b>" + esc(g.lbl) + '</b><span class="lbl2">von ' + esc(g.from[0]) + "</span>" : "<b>Von " + esc(g.from[0]) + " zu " + esc(g.to[0]) + "</b>") +
+      '<span class="leg-d">' + esc(g.d) + '</span></div><ul class="steps">' + st + '</ul><a class="live" href="' + esc(transit(g.from[1], g.to[1])) + '" target="_blank" rel="noopener">' + ROUTE + "Live-Verbindung in Google Maps</a></div></div>";
+  }
+  // ---- Ansichten ----
+  function viewOverview() {
+    var h = '<h2 class="view-title">Die Woche auf einen Blick</h2><p class="view-sub">Tippe auf einen Tag, um Details, Kartenlinks und Häkchen zu sehen.</p>';
+    h += '<div class="ov"><div class="ov-head" aria-hidden="true"><span>Tag</span><span>Vormittag</span><span>Nachmittag</span><span>Abend</span><span>Essen</span><span></span></div>';
+    DAYS.forEach(function (d, di) {
+      var p = prog(d);
+      h += '<button type="button" class="ov-row' + (di === todayIdx ? " today" : "") + '" data-day="' + di + '">' +
+        '<span class="ov-date"><span class="num">' + (di + 1) + "</span><span><b>" + esc(d.wd) + " " + esc(d.label) + "</b><small>" + (di === todayIdx ? "Heute" : "Tag " + (di + 1)) + "</small></span></span>";
+      SLOTS.forEach(function (s) {
+        h += '<span class="ov-cell"><span class="lbl">' + SLOTNAME[s[0]] + "</span>";
+        (d[s[0]] || []).forEach(function (it) {
+          h += '<span class="ov-it' + (state.checks[it.id] ? " done" : "") + (it.opt ? " opt" : "") + '">' + (it.time ? '<span class="t">' + esc(it.time) + "</span>" : "") + "<span>" + esc(it.t) + (it.opt ? " (opt.)" : "") + "</span></span>";
+        });
+        h += "</span>";
+      });
+      h += '<span class="ov-prog' + (p[0] === p[1] ? " full" : "") + '">' + (p[0] === p[1] ? "✓ " : "") + p[0] + "/" + p[1] + "</span></button>";
+    });
+    return h + "</div>";
+  }
+
+  function viewDay(di) {
+    var d = DAYS[di], p = prog(d), r = routeURL(d);
+    var h = '<div class="daypick" role="tablist" aria-label="Tag wählen">';
+    DAYS.forEach(function (x, xi) {
+      var px = prog(x);
+      h += '<button type="button" role="tab" data-day="' + xi + '" aria-selected="' + (xi === di) + '" class="' + (xi === todayIdx ? "today " : "") + (px[0] === px[1] ? "full" : "") + '"><b>' + esc(x.wd) + " " + esc(x.label.slice(0, 2)) + ".</b><small>" + (xi === todayIdx ? "Heute" : px[0] === px[1] ? "✓ fertig" : "Tag " + (xi + 1)) + "</small></button>";
+    });
+    h += "</div>";
+    h += '<div class="dayhead"><span class="num">' + (di + 1) + '</span><div class="titles"><h2>' + esc(d.title) + '</h2><div class="sub"><span>' + esc(d.wd) + ", " + esc(d.label) + "2026</span>" + (di === todayIdx ? '<span class="pill-today">Heute</span>' : "") +
+      '<span id="day-prog">' + p[0] + " von " + p[1] + ' erledigt</span><span class="bar"><span id="day-bar" style="width:' + (p[0] / p[1] * 100) + '%"></span></span></div></div>' +
+      (r ? '<a class="btn go" href="' + esc(r) + '" target="_blank" rel="noopener">' + ROUTE + "Tagesroute in Google Maps</a>" : "") + "</div>";
+    h += '<div class="plan">';
+    SLOTS.forEach(function (s) {
+      h += '<div class="slot"><div class="slot-lbl">' + SLOTNAME[s[0]] + '</div><div class="slot-items">' + (d[s[0]] || []).map(function (it) { return (LEGS[it.id] || []).map(legHTML).join("") + itemHTML(it); }).join("") + "</div></div>";
+    });
+    h += "</div>";
+    if (HOME[di]) h += '<div class="home"><h3>Zurück zur Unterkunft</h3>' + HOME[di].map(legHTML).join("") + "</div>";
+    h += '<p class="subway-hint">U-Bahn-Wege sind Vorschläge. Abends und am Wochenende fahren Linien oft anders, deshalb vor der Fahrt kurz den Live-Link prüfen. Bezahlen einfach kontaktlos mit OMNY am Drehkreuz.</p>';
+    h += '<div class="notes"><label for="note-' + di + '">Eigene Notizen</label><textarea id="note-' + di + '" data-note="' + di + '" placeholder="z. B. Treffpunkt, Ticketnummer, Ideen …">' + esc(state.notes[di] || "") + "</textarea></div>";
+    h += '<div class="daynav">' + (di > 0 ? '<button type="button" class="btn" data-day="' + (di - 1) + '">← ' + esc(DAYS[di - 1].wd) + " " + esc(DAYS[di - 1].label) + "</button>" : "<span></span>") +
+      (di < DAYS.length - 1 ? '<button type="button" class="btn" data-day="' + (di + 1) + '">' + esc(DAYS[di + 1].wd) + " " + esc(DAYS[di + 1].label) + " →</button>" : "") + "</div>";
+    return h;
+  }
+
+  function viewTips() {
+    var h = '<h2 class="view-title">Tipps &amp; To-dos</h2><p class="view-sub">Alles, was vor und während der Reise wichtig ist.</p><div class="cols"><div style="display:grid;gap:1.25rem">';
+    h += '<div class="panel"><h3>Vor der Reise erledigen</h3>' + PRETRIP.map(itemHTML).join("") + "</div>";
+    h += '<div class="panel"><h3>Feste Zeiten</h3><ul class="times">' + TIMES.map(function (t) {
+      var d = DAYS[t[0]];
+      return '<li><button type="button" data-day="' + t[0] + '"><span class="d">' + esc(d.wd) + " " + esc(d.label) + '</span><span class="t">' + esc(t[1]) + "</span><span>" + esc(t[2]) + "</span></button></li>";
+    }).join("") + "</ul></div>";
+    h += '<div class="panel"><h3>Highlights der Reise</h3><ul class="highlights">' + HIGHLIGHTS.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div></div>";
+    h += '<div style="display:grid;gap:1.25rem"><div class="panel"><h3>Buchungs- &amp; Reisetipps</h3><ul class="tips">' + TIPS.map(function (t) {
+      return "<li><span><b>" + esc(t.b.replace(/:$/, "")) + "</b>" + esc(t.t) + "</span>" + acts(t) + "</li>";
+    }).join("") + "</ul></div>";
+    h += '<div class="panel"><h3>Häkchen zurücksetzen</h3><p class="hint">Häkchen und Notizen sind nur in diesem Browser gespeichert.</p><div id="reset-row"><button class="btn" id="reset-btn" type="button">Alles zurücksetzen</button></div></div></div></div>';
+    return h;
+  }
+
+  var view = "uebersicht", day = 0;
+  function render() {
+    document.querySelectorAll(".views [data-view]").forEach(function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-view") === view)); });
+    var m = document.getElementById("main");
+    m.innerHTML = view === "tag" ? viewDay(day) : view === "tipps" ? viewTips() : viewOverview();
+    if (view === "tag") { var sel = m.querySelector('.daypick [aria-selected="true"]'); if (sel && sel.scrollIntoView) sel.scrollIntoView({ block: "nearest", inline: "center" }); }
+    totals();
+  }
+  function totals() {
+    var ids = allIds(), done = ids.filter(function (i) { return state.checks[i]; }).length;
+    document.getElementById("all-count").textContent = done + " von " + ids.length + " erledigt";
+    document.getElementById("all-bar").style.width = (done / ids.length * 100) + "%";
+  }
+  function setHash() {
+    var h = view === "tag" ? "tag-" + (day + 1) : view;
+    if (location.hash.slice(1) !== h) { try { history.replaceState(null, "", "#" + h); } catch (e) {} }
+  }
+  function fromHash() {
+    var h = location.hash.slice(1), m = /^tag-([1-8])$/.exec(h);
+    if (m) { view = "tag"; day = Number(m[1]) - 1; }
+    else if (h === "tipps") view = "tipps";
+    else if (h === "uebersicht") view = "uebersicht";
+    else if (todayIdx >= 0) { view = "tag"; day = todayIdx; }
+    else view = "uebersicht";
+  }
+  function toTop() { var nb = document.querySelector(".nav-band"); var top = document.getElementById("main").getBoundingClientRect().top - nb.getBoundingClientRect().bottom; if (top < 0) window.scrollBy({ top: top - 8 }); }
+
+  document.addEventListener("click", function (e) {
+    var v = e.target.closest("[data-view]");
+    if (v) { view = v.getAttribute("data-view"); setHash(); render(); return; }
+    var d = e.target.closest("[data-day]");
+    if (d) { view = "tag"; day = Number(d.getAttribute("data-day")); setHash(); render(); toTop(); return; }
+    var t = e.target.closest("#reset-row button");
+    if (t) {
+      var row = document.getElementById("reset-row");
+      if (t.id === "reset-btn") row.innerHTML = '<span class="confirm">Alle Häkchen und Notizen löschen?<button class="btn danger" id="reset-yes" type="button">Ja, löschen</button><button class="btn" id="reset-no" type="button">Abbrechen</button></span>';
+      else if (t.id === "reset-yes") { state = { checks: {}, notes: {} }; save(); render(); }
+      else if (t.id === "reset-no") row.innerHTML = '<button class="btn" id="reset-btn" type="button">Alles zurücksetzen</button>';
+    }
+  });
+  document.addEventListener("change", function (e) {
+    var id = e.target.getAttribute && e.target.getAttribute("data-id");
+    if (!id) return;
+    if (e.target.checked) state.checks[id] = true; else delete state.checks[id];
+    save();
+    var item = e.target.closest(".item"); if (item) item.classList.toggle("checked", e.target.checked);
+    if (view === "tag") {
+      var p = prog(DAYS[day]);
+      document.getElementById("day-prog").textContent = p[0] + " von " + p[1] + " erledigt";
+      document.getElementById("day-bar").style.width = (p[0] / p[1] * 100) + "%";
+      var b = document.querySelector('.daypick [data-day="' + day + '"]');
+      if (b) { b.classList.toggle("full", p[0] === p[1]); b.querySelector("small").textContent = day === todayIdx ? "Heute" : p[0] === p[1] ? "✓ fertig" : "Tag " + (day + 1); }
+    }
+    totals();
+  });
+  document.addEventListener("input", function (e) {
+    var n = e.target.getAttribute && e.target.getAttribute("data-note");
+    if (n == null) return; state.notes[n] = e.target.value; save();
+  });
+  window.addEventListener("hashchange", function () { fromHash(); render(); });
+
+  document.getElementById("hotel-link").href = MAPS(HOTEL);
+  (function () {
+    var cd = document.getElementById("countdown");
+    var start = Date.UTC(2026, 10, 28), end = Date.UTC(2026, 11, 5);
+    var p = TODAY.split("-"), t = Date.UTC(+p[0], +p[1] - 1, +p[2]);
+    var diff = Math.round((start - t) / 864e5);
+    if (diff > 1) cd.innerHTML = "Noch <b>" + diff + "</b> Tage bis New York";
+    else if (diff === 1) cd.textContent = "Morgen geht's los!";
+    else if (t <= end) cd.innerHTML = "Tag <b>" + (Math.round((t - start) / 864e5) + 1) + "</b> von 8 in New York";
+    else cd.textContent = "Reise abgeschlossen";
+  })();
+
+  fromHash(); render();
+})();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }); }
+</script>
+</body>
+</html>
